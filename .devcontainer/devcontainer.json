@@ -11,7 +11,7 @@
         },
         "codespaces": {
             "openFiles": [
-                "start_A_star.cpp"
+                "A_star_Heuristic.cpp"
             ]
         }
     },
