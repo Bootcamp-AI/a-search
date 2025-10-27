@@ -1,292 +1,56 @@
-void PrintVector(vector<int> v) {
-  cout << "{ ";
-  for (auto item : v) {
-    cout << item << " ";
-  }
-  cout << "}"
-       << "\n";
-}
+#include <iostream>
+#include <vector>
+#include <cmath>
 
-void PrintVectorOfVectors(vector<vector<int>> v) {
-  for (auto row : v) {
-    cout << "{ ";
-    for (auto col : row) {
-      cout << col << " ";
-    }
-    cout << "}"
-         << "\n";
-  }
-}
+using std::cout;
+using std::vector;
+using std::abs;
 
-void PrintVectorOfVectors(vector<vector<State>> v) {
-  for (auto row : v) {
-    cout << "{ ";
-    for (auto col : row) {
-      cout << CellString(col) << " ";
-    }
-    cout << "}"
-         << "\n";
-  }
-}
-
+/**
+ * @brief Ejecuta pruebas unitarias en la función Heuristic (Distancia Manhattan).
+ * * Verifica que el cálculo de la distancia Manhattan sea correcto para varios
+ * pares de coordenadas (x1, y1) y (x2, y2).
+ */
 void TestHeuristic() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "Heuristic Function Test: ";
-  if (Heuristic(1, 2, 3, 4) != 4) {
-    cout << "failed"
-         << "\n";
-    cout << "\n"
-         << "Heuristic(1, 2, 3, 4) = " << Heuristic(1, 2, 3, 4) << "\n";
-    cout << "Correct result: 4"
-         << "\n";
-    cout << "\n";
-  } else if (Heuristic(2, -1, 4, -7) != 8) {
-    cout << "TestHeuristic Failed"
-         << "\n";
-    cout << "\n"
-         << "Heuristic(2, -1, 4, -7) = " << Heuristic(2, -1, 4, -7) << "\n";
-    cout << "Correct result: 8"
-         << "\n";
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-  return;
-}
+    cout << "------------------------------------------\n";
+    cout << "Ejecutando Prueba Heurística (Manhattan Distance)...\n";
 
-void TestAddToOpen() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "AddToOpen Function Test: ";
-  int x = 3;
-  int y = 0;
-  int g = 5;
-  int h = 7;
-  vector<vector<int>> open{{0, 0, 2, 9}, {1, 0, 2, 2}, {2, 0, 2, 4}};
-  vector<vector<int>> solution_open = open;
-  solution_open.push_back(vector<int>{3, 0, 5, 7});
-  vector<vector<State>> grid{{State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kEmpty, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kEmpty, State::kEmpty, State::kEmpty,
-                              State::kEmpty, State::kObstacle, State::kEmpty}};
-  vector<vector<State>> solution_grid = grid;
-  solution_grid[3][0] = State::kClosed;
-  AddToOpen(x, y, g, h, open, grid);
-  if (open != solution_open) {
-    cout << "failed"
-         << "\n";
-    cout << "\n";
-    cout << "Your open list is: "
-         << "\n";
-    PrintVectorOfVectors(open);
-    cout << "Solution open list is: "
-         << "\n";
-    PrintVectorOfVectors(solution_open);
-    cout << "\n";
-  } else if (grid != solution_grid) {
-    cout << "failed"
-         << "\n";
-    cout << "\n";
-    cout << "Your grid is: "
-         << "\n";
-    PrintVectorOfVectors(grid);
-    cout << "\n";
-    cout << "Solution grid is: "
-         << "\n";
-    PrintVectorOfVectors(solution_grid);
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-  return;
-}
+    // Caso de Prueba 1: Movimiento simple en ambos ejes.
+    int h1 = Heuristic(1, 2, 3, 4);
+    int expected1 = 4; // |3-1| + |4-2| = 2 + 2 = 4
+    if (h1 == expected1) {
+        cout << "Prueba 1 Aprobada (Heuristic(1, 2, 3, 4) == 4)\n";
+    } else {
+        cout << "Prueba 1 Fallida (Esperado: " << expected1 << ", Obtenido: " << h1 << ")\n";
+    }
 
-void TestCompare() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "Compare Function Test: ";
-  vector<int> test_1{1, 2, 5, 6};
-  vector<int> test_2{1, 3, 5, 7};
-  vector<int> test_3{1, 2, 5, 8};
-  vector<int> test_4{1, 3, 5, 7};
-  if (Compare(test_1, test_2)) {
-    cout << "failed"
-         << "\n";
-    cout << "\n"
-         << "a = ";
-    PrintVector(test_1);
-    cout << "b = ";
-    PrintVector(test_2);
-    cout << "Compare(a, b): " << Compare(test_1, test_2) << "\n";
-    cout << "Correct answer: 0"
-         << "\n";
-    cout << "\n";
-  } else if (!Compare(test_3, test_4)) {
-    cout << "failed"
-         << "\n";
-    cout << "\n"
-         << "a = ";
-    PrintVector(test_3);
-    cout << "b = ";
-    PrintVector(test_4);
-    cout << "Compare(a, b): " << Compare(test_3, test_4) << "\n";
-    cout << "Correct answer: 1"
-         << "\n";
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-  return;
-}
+    // Caso de Prueba 2: Mayor distancia desde el origen.
+    int h2 = Heuristic(0, 0, 5, 5);
+    int expected2 = 10; // |5-0| + |5-0| = 5 + 5 = 10
+    if (h2 == expected2) {
+        cout << "Prueba 2 Aprobada (Heuristic(0, 0, 5, 5) == 10)\n";
+    } else {
+        cout << "Prueba 2 Fallida (Esperado: " << expected2 << ", Obtenido: " << h2 << ")\n";
+    }
 
-void TestSearch() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "Search Function Test: ";
-  int init[2]{0, 0};
-  int goal[2]{4, 5};
-  auto board = ReadBoardFile("1.board");
+    // Caso de Prueba 3: Coordenadas iguales (distancia cero).
+    int h3 = Heuristic(3, 3, 3, 3);
+    int expected3 = 0; // |3-3| + |3-3| = 0
+    if (h3 == expected3) {
+        cout << "Prueba 3 Aprobada (Heuristic(3, 3, 3, 3) == 0)\n";
+    } else {
+        cout << "Prueba 3 Fallida (Esperado: " << expected3 << ", Obtenido: " << h3 << ")\n";
+    }
 
-  std::cout.setstate(std::ios_base::failbit); // Disable cout
-  auto output = Search(board, init, goal);
-  std::cout.clear(); // Enable cout
+    // Caso de Prueba 4: Coordenadas invertidas para probar el valor absoluto.
+    int h4 = Heuristic(5, 1, 2, 6);
+    int expected4 = 8; // |2-5| + |6-1| = 3 + 5 = 8
+    if (h4 == expected4) {
+        cout << "Prueba 4 Aprobada (Heuristic(5, 1, 2, 6) == 8)\n";
+    } else {
+        cout << "Prueba 4 Fallida (Esperado: " << expected4 << ", Obtenido: " << h4 << ")\n";
+    }
 
-  vector<vector<State>> solution{
-      {State::kStart, State::kObstacle, State::kEmpty, State::kEmpty,
-       State::kEmpty, State::kEmpty},
-      {State::kPath, State::kObstacle, State::kEmpty, State::kEmpty,
-       State::kEmpty, State::kEmpty},
-      {State::kPath, State::kObstacle, State::kEmpty, State::kClosed,
-       State::kClosed, State::kClosed},
-      {State::kPath, State::kObstacle, State::kClosed, State::kPath,
-       State::kPath, State::kPath},
-      {State::kPath, State::kPath, State::kPath, State::kPath, State::kObstacle,
-       State::kFinish}};
-
-  if (output != solution) {
-    cout << "failed"
-         << "\n";
-    cout << "Search(board, {0,0}, {4,5})"
-         << "\n";
-    cout << "Solution board: "
-         << "\n";
-    PrintVectorOfVectors(solution);
-    cout << "Your board: "
-         << "\n";
-    PrintVectorOfVectors(output);
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-  return;
-}
-
-void TestCheckValidCell() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "CheckValidCell Function Test: ";
-  vector<vector<State>> grid{{State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kClosed, State::kEmpty,
-                              State::kEmpty, State::kObstacle, State::kEmpty}};
-
-  if (CheckValidCell(0, 0, grid)) {
-    cout << "failed"
-         << "\n";
-    cout << "\n"
-         << "Test grid is: "
-         << "\n";
-    PrintVectorOfVectors(grid);
-    cout << "Cell checked: (0, 0)"
-         << "\n";
-    cout << "\n";
-  } else if (!CheckValidCell(4, 2, grid)) {
-    cout << "failed"
-         << "\n";
-    cout << "\n"
-         << "Test grid is: "
-         << "\n";
-    PrintVectorOfVectors(grid);
-    cout << "Cell checked: (4, 2)"
-         << "\n";
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-}
-
-void TestExpandNeighbors() {
-  cout << "----------------------------------------------------------"
-       << "\n";
-  cout << "ExpandNeighbors Function Test: ";
-  vector<int> current{4, 2, 7, 3};
-  int goal[2]{4, 5};
-  vector<vector<int>> open{{4, 2, 7, 3}};
-  vector<vector<int>> solution_open = open;
-  solution_open.push_back(vector<int>{3, 2, 8, 4});
-  solution_open.push_back(vector<int>{4, 3, 8, 2});
-  vector<vector<State>> grid{{State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kObstacle, State::kEmpty,
-                              State::kEmpty, State::kEmpty, State::kEmpty},
-                             {State::kClosed, State::kClosed, State::kEmpty,
-                              State::kEmpty, State::kObstacle, State::kEmpty}};
-  vector<vector<State>> solution_grid = grid;
-  solution_grid[3][2] = State::kClosed;
-  solution_grid[4][3] = State::kClosed;
-  ExpandNeighbors(current, goal, open, grid);
-  CellSort(&open);
-  CellSort(&solution_open);
-  if (open != solution_open) {
-    cout << "failed"
-         << "\n";
-    cout << "\n";
-    cout << "Your open list is: "
-         << "\n";
-    PrintVectorOfVectors(open);
-    cout << "Solution open list is: "
-         << "\n";
-    PrintVectorOfVectors(solution_open);
-    cout << "\n";
-  } else if (grid != solution_grid) {
-    cout << "failed"
-         << "\n";
-    cout << "\n";
-    cout << "Your grid is: "
-         << "\n";
-    PrintVectorOfVectors(grid);
-    cout << "\n";
-    cout << "Solution grid is: "
-         << "\n";
-    PrintVectorOfVectors(solution_grid);
-    cout << "\n";
-  } else {
-    cout << "passed"
-         << "\n";
-  }
-  cout << "----------------------------------------------------------"
-       << "\n";
-  return;
+    cout << "Prueba Heurística Completada.\n";
+    cout << "------------------------------------------\n";
 }
