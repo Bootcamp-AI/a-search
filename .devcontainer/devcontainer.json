@@ -11,7 +11,7 @@
         },
         "codespaces": {
             "openFiles": [
-                "CheckValidCell.cpp"
+                "ExpandNeighbors.cpp"
             ]
         }
     },
