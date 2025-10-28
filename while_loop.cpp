@@ -93,29 +93,9 @@ vector<vector<State>> Search(vector<vector<State>> grid, int init[2], int goal[2
   int h = Heuristic(x, y, goal[0],goal[1]);
   AddToOpen(x, y, g, h, open, grid);
 
-  // Main while loop: process when open vector is non empty
-  while (!open.empty()) {
-    // Sort the open list using CellSort, and get the current node.
-    CellSort(&open);
-    // Get the x and y values from the current node,
-    // and set grid[x][y] to kPath.
-    
-    // Note:
-    // The reason to sort from high to low:
-    // It's easier to pop_back for c++ vectors:
-    vector<int> cur_node = open.back();
-    open.pop_back();
-    
-    x = cur_node[0];
-    y = cur_node[1];
-    grid[x][y] = State::kPath;
-    // Check if you've reached the goal. If so, return grid.
-    if (x == goal[0] && y == goal[1]) return grid;
-    
-    // If we're not done, expand search to current node's neighbors. This step will be completed in a later quiz.
-    // ExpandNeighbors
+  // TODO. Create main while loop: process when open vector is non empty
+
   
-  }
 
   // We've run out of new nodes to explore and haven't found a path.
   cout << "No path found!" << "\n";
